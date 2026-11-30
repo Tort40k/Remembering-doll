@@ -13,11 +13,11 @@ public class GameLifetimeScope : LifetimeScope
 
         builder.RegisterComponentInHierarchy<TestHello>();
         builder.RegisterComponentInHierarchy<EventBus>();
-
-        // регистрируем ввод как синглтон
+        builder.RegisterComponentInHierarchy<PlayertWeapon>();
+        
         builder.Register<InputSystem_Actions>(Lifetime.Singleton);
 
-        //безопасная регистрация класса Character по интерфейсу
+        
         builder.RegisterComponentInHierarchy<Character>()
             .As<IControllable>()
             .AsSelf();
@@ -37,7 +37,11 @@ public class GameLifetimeScope : LifetimeScope
 
         builder.RegisterBuildCallback(container =>
         {
-            // foreach(var controller in FindObjectsByType<CharacterController>(FindObjectsSortMode.None))
+            foreach (var weapon in FindObjectsByType<PlayertWeapon>(FindObjectsSortMode.None))
+            {
+                container.Inject(weapon);
+            }
+                        // foreach(var controller in FindObjectsByType<CharacterController>(FindObjectsSortMode.None))
             // {
             //     container.Inject(controller);
             // }

@@ -77,7 +77,7 @@ public class Resource : MonoBehaviour
         if (_resourceText != null)
             _resourceText.text = $"{_resource}: {_currentValue}/{_maxValue}";
 
-        _eventBus?.Invoke(new ResourceChangedSignal(_resource, _currentValue, _maxValue));
+        _eventBus?.Invoke(new ResourceChangedSignal(this, _resource, _currentValue, _maxValue));
 
         if (_resource == "Health" && _currentValue <= 0 && !_isDead)
         {

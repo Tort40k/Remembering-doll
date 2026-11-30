@@ -32,6 +32,9 @@ public class ResourceBar : MonoBehaviour
     {
         if (_eventBus != null)
             _eventBus.Subscribe<ResourceChangedSignal>(OnResourceChanged, priority: 10);
+
+        if (_targetResource != null)
+            SyncImmediate(_targetResource);
     }
 
     private void OnDisable()
@@ -80,6 +83,8 @@ public class ResourceBar : MonoBehaviour
 
     private void OnResourceChanged(ResourceChangedSignal signal)
     {
+        if (signal == null) return;
+        if (_targetResource == null || signal.Source != _targetResource) return;
         if (signal.Resource != _resource) return;
 
         float previousTarget = _targetNormalized;
@@ -94,5 +99,27 @@ public class ResourceBar : MonoBehaviour
 
         if (_resourceText != null)
             _resourceText.text = $"{_resource} {signal.CurrentValue}/{signal.MaxValue}";
+    }
+
+    private void SyncImmediate(Resource source)
+    {
+        if (source.ResourceName != _resource) return;
+
+        _targetNormalized = source.MaxValue > 0
+            ? Mathf.Clamp01((float)source.CurrentValue / source.MaxValue)
+            : 0f;
+
+        if (_barFilling != null)
+        {
+            _barFilling.fillAmount = _targetNormalized;
+            if (_gradient != null)
+                _barFilling.color = _gradient.Evaluate(_barFilling.fillAmount);
+        }
+
+        if (_damageTrailFilling != null)
+            _damageTrailFilling.fillAmount = _targetNormalized;
+
+        if (_resourceText != null)
+            _resourceText.text = $"{_resource} {source.CurrentValue}/{source.MaxValue}";
     }
 }

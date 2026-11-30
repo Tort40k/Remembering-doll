@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class RangedBullet : MonoBehaviour
 {
+    private const int MaxOverlapHits = 8;
+
     [SerializeField] private float _speed = 24f;
     [SerializeField] private float _lifeTime = 4f;
     [SerializeField] private float _hitRadius = 0.15f;
@@ -9,6 +11,11 @@ public class RangedBullet : MonoBehaviour
     [SerializeField] private float _armTime = 0.08f;
     [SerializeField] private bool _destroyOnObstacleBeforeArm = true;
     [SerializeField] private float _maxFrameDelta = 0.05f;
+
+    [Header("Friendly Fire")]
+    [SerializeField] private bool _ignoreEnemyDamage = true;
+
+    private readonly Collider[] _overlapHits = new Collider[MaxOverlapHits];
 
     private int _damage;
     private Transform _ownerRoot;
@@ -71,7 +78,6 @@ public class RangedBullet : MonoBehaviour
     {
         hitDamageable = false;
 
-        // 1. Точный луч по траектории шага (хорошо ловит тонкие и наклонные коллайдеры)
         if (Physics.Raycast(
             transform.position,
             _moveDirection,
@@ -87,7 +93,6 @@ public class RangedBullet : MonoBehaviour
             }
         }
 
-        // 2. Сферический каст по шагу (ловит касание краем радиуса пули)
         if (Physics.SphereCast(
             transform.position,
             _hitRadius,
@@ -104,21 +109,21 @@ public class RangedBullet : MonoBehaviour
             }
         }
 
-        // 3. Проверка перекрытия в следующей точке (ловит старт/попадание внутри коллайдера)
         Vector3 nextPos = transform.position + _moveDirection * step;
-        Collider[] overlaps = Physics.OverlapSphere(
+        int overlapCount = Physics.OverlapSphereNonAlloc(
             nextPos,
             _hitRadius,
+            _overlapHits,
             Physics.AllLayers,
-            QueryTriggerInteraction.Ignore
-        );
+            QueryTriggerInteraction.Ignore);
 
-        for (int i = 0; i < overlaps.Length; i++)
+        for (int i = 0; i < overlapCount; i++)
         {
-            if (IsIgnoredOwner(overlaps[i].transform))
+            Collider col = _overlapHits[i];
+            if (col == null || IsIgnoredOwner(col.transform))
                 continue;
 
-            hitDamageable = TryApplyDamage(overlaps[i].transform);
+            hitDamageable = TryApplyDamage(col.transform);
             if (hitDamageable || armed || _destroyOnObstacleBeforeArm)
                 return true;
         }
@@ -132,9 +137,16 @@ public class RangedBullet : MonoBehaviour
         return hitTransform == _ownerRoot || hitTransform.IsChildOf(_ownerRoot);
     }
 
+    private bool IsEnemyTarget(Transform hitTransform)
+    {
+        if (!_ignoreEnemyDamage || hitTransform == null) return false;
+        return hitTransform.GetComponentInParent<Enemy>() != null;
+    }
+
     private bool TryApplyDamage(Transform hitTransform)
     {
         if (_hasDealtDamage || hitTransform == null) return false;
+        if (IsEnemyTarget(hitTransform)) return false;
 
         IDamageable damageable = hitTransform.GetComponent<IDamageable>()
             ?? hitTransform.GetComponentInParent<IDamageable>()
