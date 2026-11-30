@@ -6697,7 +6697,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1510718376}
   m_Layer: 0
-  m_Name: GamePlay_Models
+  m_Name: GamePlay Models
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9636,6 +9636,10 @@ PrefabInstance:
     - target: {fileID: 7098730364657225178, guid: 91f6a6b770505074aa591c73496f064f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8775866706792248379, guid: 91f6a6b770505074aa591c73496f064f, type: 3}
+      propertyPath: _mouseSensitivity
+      value: 1.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
