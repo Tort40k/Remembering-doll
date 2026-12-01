@@ -891,6 +891,7 @@ GameObject:
   - component: {fileID: 3305499593142610289}
   - component: {fileID: 6477243217997671455}
   - component: {fileID: 6812970965241165813}
+  - component: {fileID: -5492270597776254487}
   m_Layer: 0
   m_Name: Enemy piu
   m_TagString: Untagged
@@ -1034,6 +1035,8 @@ MonoBehaviour:
   _resource: Health
   _maxValue: 100
   _resourceText: {fileID: 0}
+  _isEnemy: 1
+  _destroyDelay: 0.1
   _enableRegenForArmor: 0
   _regenDelay: 3
   _regenPerSecond: 15
@@ -1052,6 +1055,18 @@ MonoBehaviour:
   _healthResourceName: Health
   _armorResourceName: 
   _armorAbsorbsAllFirst: 0
+--- !u!114 &-5492270597776254487
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6529738985524117264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa2084f2a2791634aa487111aeaa3690, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &6891542454211544990
 GameObject:
   m_ObjectHideFlags: 0
@@ -1293,7 +1308,7 @@ Transform:
   m_GameObject: {fileID: 8093552037669063136}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.99966985, z: -0, w: 0.025695803}
-  m_LocalPosition: {x: 0.644619, y: -0.07999998, z: 1.69}
+  m_LocalPosition: {x: 0.757, y: -0.07999998, z: 1.69}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

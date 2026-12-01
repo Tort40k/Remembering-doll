@@ -44,6 +44,7 @@ GameObject:
   - component: {fileID: 2836083903123335997}
   - component: {fileID: 7823866911603517987}
   - component: {fileID: 2508079050519343686}
+  - component: {fileID: 2812099833901101018}
   m_Layer: 0
   m_Name: Enemy Mili
   m_TagString: Untagged
@@ -159,6 +160,8 @@ MonoBehaviour:
   _resource: Health
   _maxValue: 100
   _resourceText: {fileID: 0}
+  _isEnemy: 1
+  _destroyDelay: 0.1
   _enableRegenForArmor: 0
   _regenDelay: 3
   _regenPerSecond: 15
@@ -177,6 +180,18 @@ MonoBehaviour:
   _healthResourceName: Health
   _armorResourceName: 
   _armorAbsorbsAllFirst: 0
+--- !u!114 &2812099833901101018
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2249001487391466760}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa2084f2a2791634aa487111aeaa3690, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &4479644336214864537
 GameObject:
   m_ObjectHideFlags: 0

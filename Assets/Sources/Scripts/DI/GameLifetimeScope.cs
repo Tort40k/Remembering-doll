@@ -14,6 +14,7 @@ public class GameLifetimeScope : LifetimeScope
         builder.RegisterComponentInHierarchy<TestHello>();
         builder.RegisterComponentInHierarchy<EventBus>();
         builder.RegisterComponentInHierarchy<PlayertWeapon>();
+        builder.RegisterComponentInHierarchy<WaveController>();
         
         builder.Register<InputSystem_Actions>(Lifetime.Singleton);
 
@@ -83,6 +84,10 @@ public class GameLifetimeScope : LifetimeScope
             foreach (var enemy in FindObjectsByType<Enemy>(FindObjectsSortMode.None))
             {
                 container.Inject(enemy);
+            }
+            foreach (var waveController in FindObjectsByType<WaveController>(FindObjectsSortMode.None))
+            {
+                container.Inject(waveController);
             }
         });
     }

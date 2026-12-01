@@ -33,12 +33,15 @@ public class PlayertWeapon : MonoBehaviour
 
     private readonly RaycastHit[] _hits = new RaycastHit[MaxHits];
 
+    private EventBus _eventBus;
     private ComponentPool<PlayerBullet> _bulletPool;
     private float _cooldownTimer;
 
     [Inject]
-    public void Construct()
+    public void Construct(EventBus eventBus)
     {
+        _eventBus = eventBus;
+
         if (_ownerRoot == null)
             _ownerRoot = transform.root;
 
@@ -90,6 +93,8 @@ public class PlayertWeapon : MonoBehaviour
 
         PlayerBullet bullet = _bulletPool.Get(weaponStart, rot);
         bullet.Initialize(targetPoint, _damage, _ownerRoot, ReturnBulletToPool, _bulletSpeed);
+
+        _eventBus?.Invoke(new WeaponFiredSignal(weaponStart, targetPoint));
         return true;
     }
 

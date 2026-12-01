@@ -36,9 +36,19 @@ public abstract class Enemy : MonoBehaviour
     public float Speed => _speed;
     public float VelocityY => _velocityY;
 
-    [Inject]
-    public virtual void Construct()
+    public void SetTarget(Transform target)
     {
+        _target = target;
+        _cachedTarget = null;
+        _cachedDamageable = null;
+    }
+
+    [Inject]
+    public virtual void Construct(Character player = null)
+    {
+        if (_target == null && player != null)
+            _target = player.transform;
+
         _fsm = new Fsm();
         Debug.Log($"{name} is active");
     }
@@ -163,6 +173,7 @@ public abstract class Enemy : MonoBehaviour
 
     public Vector3 GetFlatTargetPosition()
     {
+        if (_target == null) return transform.position;
         return new Vector3(_target.position.x, transform.position.y, _target.position.z);
     }
 

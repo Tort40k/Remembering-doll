@@ -8,6 +8,10 @@ public class Resource : MonoBehaviour
     [SerializeField] private int _maxValue = 100;
     [SerializeField] private TextMeshProUGUI _resourceText;
 
+    [Header("Enemy & Death")]
+    [SerializeField] private bool _isEnemy = false;
+    [SerializeField] private float _destroyDelay = 0f;
+
     [Header("Armor Regeneration")]
     [SerializeField] private bool _enableRegenForArmor = true;
     [SerializeField] private float _regenDelay = 3f;
@@ -23,6 +27,7 @@ public class Resource : MonoBehaviour
     public string ResourceName => _resource;
     public int CurrentValue => _currentValue;
     public int MaxValue => _maxValue;
+    public bool IsEnemy => _isEnemy;
 
     [Inject]
     public void Construct(EventBus eventBus)
@@ -84,18 +89,31 @@ public class Resource : MonoBehaviour
             _isDead = true;
             Death();
         }
-        else if (_resource == "Health")
-        {
-            Debug.Log($"{gameObject.name} HP: {_currentValue}");
-        }
-        else if (_resource == "Armor")
-        {
-            Debug.Log($"{gameObject.name} Armor: {_currentValue}");
-        }
+        // else if (_resource == "Health")
+        // {
+        //     Debug.Log($"{gameObject.name} HP: {_currentValue}");
+        // }
+        // else if (_resource == "Armor")
+        // {
+        //     Debug.Log($"{gameObject.name} Armor: {_currentValue}");
+        // }
     }
 
     private void Death()
     {
         Debug.Log($"{gameObject.name} погиб");
+
+        if (!_isEnemy)
+            return;
+
+        Enemy enemyComponent = GetComponentInParent<Enemy>();
+        GameObject enemyObject = enemyComponent != null ? enemyComponent.gameObject : gameObject;
+
+        _eventBus?.Invoke(new EnemyDiedSignal(enemyObject));
+
+        if (_destroyDelay > 0f)
+            Destroy(enemyObject, _destroyDelay);
+        else
+            Destroy(enemyObject);
     }
 }

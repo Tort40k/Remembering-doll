@@ -49,9 +49,9 @@ public class EnemyMelee : Enemy
     public float DashZoneRadius => _dashZoneRadius;
 
     [Inject]
-    public override void Construct()
+    public override void Construct(Character player = null)
     {
-        base.Construct();
+        base.Construct(player);
         SetupLineRenderersIfNeeded();
 
         _chaseState = new FsmStEnemyMeleeChase(

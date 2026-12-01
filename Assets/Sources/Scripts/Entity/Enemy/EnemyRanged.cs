@@ -112,9 +112,9 @@ public class EnemyRanged : Enemy
     public Vector3 LastHitPoint { get; private set; }
 
     [Inject]
-    public override void Construct()
+    public override void Construct(Character player = null)
     {
-        base.Construct();
+        base.Construct(player);
         SetupLineRenderers();
         RollEchelonParams(force: true);
 

@@ -95,7 +95,7 @@ public class ResourceBar : MonoBehaviour
         if (_targetNormalized < previousTarget)
             _trailDelayTimer = _trailDelay;
 
-        Debug.Log($"{_resource} {signal.CurrentValue}/{signal.MaxValue} ({_targetNormalized:P0})");
+        // Debug.Log($"{_resource} {signal.CurrentValue}/{signal.MaxValue} ({_targetNormalized:P0})");
 
         if (_resourceText != null)
             _resourceText.text = $"{_resource} {signal.CurrentValue}/{signal.MaxValue}";
